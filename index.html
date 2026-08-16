@@ -28,9 +28,9 @@
     --ink:         #fbeee2;
     --ink-dim:     rgba(251,238,226,0.72);
   }
-
+ 
   *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
+ 
   html, body{
     margin:0; padding:0; width:100%; height:100%;
     overflow:hidden;
@@ -39,11 +39,11 @@
     color: var(--ink);
     -webkit-user-select:none; user-select:none;
   }
-
+ 
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
-
+ 
   /* ============================================================
      INTRO SCREEN — pure black, minimal, emotional
      ============================================================ */
@@ -57,13 +57,13 @@
     z-index: 50;
     transition: opacity 1.4s ease, transform 1.6s cubic-bezier(.22,.61,.36,1);
   }
-
+ 
   #intro.leaving{
     opacity: 0;
     transform: scale(1.15);
     pointer-events: none;
   }
-
+ 
   #intro-message{
     max-width: 620px;
     font-size: clamp(1.15rem, 3.4vw, 1.65rem);
@@ -77,12 +77,12 @@
     animation: introFadeIn 2.6s ease forwards;
     animation-delay: 0.4s;
   }
-
+ 
   @keyframes introFadeIn{
     0%   { opacity: 0; transform: translateY(14px); text-shadow: none; }
     100% { opacity: 1; transform: translateY(0); text-shadow: 0 0 18px rgba(255,227,176,0.35), 0 0 40px rgba(255,196,138,0.15); }
   }
-
+ 
   #intro-cta{
     margin-top: 3.2rem;
     font-family: system-ui, -apple-system, sans-serif;
@@ -94,13 +94,13 @@
     animation: ctaReveal 1.5s ease forwards, ctaPulse 2.6s ease-in-out infinite;
     animation-delay: 2.6s, 4.1s;
   }
-
+ 
   @keyframes ctaReveal{ to{ opacity: 0.75; } }
   @keyframes ctaPulse{
     0%, 100% { opacity: 0.35; }
     50%      { opacity: 0.85; }
   }
-
+ 
   /* a single, barely-visible ember drifting on the black screen, so it never
      feels totally dead while the person reads */
   .ember{
@@ -108,7 +108,7 @@
     background: radial-gradient(circle, rgba(255,214,150,0.9) 0%, rgba(255,214,150,0) 70%);
     pointer-events:none;
   }
-
+ 
   /* ============================================================
      GARDEN SCENE
      ============================================================ */
@@ -119,20 +119,20 @@
       linear-gradient(180deg, var(--dusk-top) 0%, var(--dusk-bottom) 62%, #180a1e 100%);
     overflow: hidden;
   }
-
+ 
   #garden-viewport{
     position:absolute; inset: -4%;
     will-change: transform;
     transition: transform 0.25s ease-out;
   }
-
+ 
   /* soft ground shadow so flowers feel planted */
   #ground{
     position:absolute; left:0; right:0; bottom:0; height:22%;
     background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(10,4,14,0.55) 100%);
     pointer-events:none;
   }
-
+ 
   .stars{
     position:absolute; inset:0; pointer-events:none;
   }
@@ -142,7 +142,7 @@
     animation: twinkle 3.5s ease-in-out infinite;
   }
   @keyframes twinkle{ 0%,100%{opacity:0.15;} 50%{opacity:0.65;} }
-
+ 
   /* ---------------- flowers ---------------- */
   .flower{
     position:absolute; bottom: 6%;
@@ -162,7 +162,7 @@
     0%, 100% { transform: rotate(-2.4deg); }
     50%      { transform: rotate(2.4deg); }
   }
-
+ 
   .stem{
     stroke: var(--leaf-dark);
     stroke-width: 5;
@@ -176,7 +176,7 @@
     animation-delay: var(--d0, 0s);
   }
   @keyframes growStem{ to{ stroke-dashoffset: 0; } }
-
+ 
   .leaf{
     fill: var(--leaf);
     opacity: 0;
@@ -192,7 +192,7 @@
     0%   { opacity: 0; transform: scale(0.1) rotate(-25deg); }
     100% { opacity: 1; transform: scale(1) rotate(0deg); }
   }
-
+ 
   .bud{
     opacity: 0;
     transform: scale(0.15);
@@ -204,7 +204,7 @@
     animation-delay: var(--d2, 1.0s);
   }
   @keyframes budForm{ to{ opacity: 1; transform: scale(1); } }
-
+ 
   .petal{
     opacity: 0;
     transform: scale(0) rotate(var(--rot, 0deg));
@@ -221,7 +221,7 @@
     70%  { opacity: 1; }
     100% { opacity: 1; transform: scale(1) rotate(var(--rot,0deg)); }
   }
-
+ 
   .flower-center{
     opacity: 0;
     transform: scale(0);
@@ -232,7 +232,7 @@
     animation: budForm 0.5s ease forwards;
     animation-delay: calc(var(--d3, 1.3s) + 0.35s);
   }
-
+ 
   .sparkle-ring{
     opacity: 0;
     transform: scale(0.6);
@@ -247,12 +247,12 @@
     35%  { opacity: 0.9; transform: scale(1.15); }
     100% { opacity: 0; transform: scale(1.4); }
   }
-
+ 
   /* hover / active glow + gentle bend away from cursor */
   .flower .bloom-group{ transition: transform 0.4s cubic-bezier(.22,.9,.32,1); transform-origin: bottom center; }
   .flower.hovered .bloom-group{ filter: drop-shadow(0 0 14px rgba(255,214,180,0.65)); }
   .flower.hovered .petal{ filter: brightness(1.12); }
-
+ 
   /* ---------------- floating particles ---------------- */
   #particle-layer{
     position:absolute; inset:0; pointer-events:none; overflow:hidden;
@@ -275,13 +275,13 @@
     background: var(--glow);
     box-shadow: 0 0 6px 1px rgba(255,227,176,0.8);
   }
-
+ 
   @keyframes floatUp{
     0%   { transform: translate(0,0) rotate(0deg) scale(0.6); opacity: 0; }
     12%  { opacity: 1; }
     100% { transform: translate(var(--dx,0px), var(--dy,-140px)) rotate(var(--rot2,180deg)) scale(1); opacity: 0; }
   }
-
+ 
   /* ambient breeze drift for background petals */
   @keyframes drift{
     0%   { transform: translate(0,-10vh) rotate(0deg); opacity: 0; }
@@ -289,7 +289,7 @@
     92%  { opacity: 0.6; }
     100% { transform: translate(var(--driftx,-60px), 110vh) rotate(360deg); opacity: 0; }
   }
-
+ 
   /* ---------------- message label ----------------
      A small badge, not a card — sits clear of the flower field
      (which lives in the lower ~90% of the scene) so nothing
@@ -298,33 +298,82 @@
     position:absolute; left:50%; top: 22px;
     transform: translate(-50%, -10px);
     width: max-content;
-    max-width: 88vw;
+    max-width: min(560px, 88vw);
     text-align:center;
-    padding: 0.55rem 1.15rem;
-    border-radius: 999px;
-    background: rgba(20,9,26,0.5);
+    padding: 0.65rem 1.4rem 0.6rem;
+    border-radius: 22px;
+    background: rgba(20,9,26,0.52);
     border: 1px solid rgba(255,227,176,0.22);
     box-shadow: 0 0 24px rgba(0,0,0,0.3);
     backdrop-filter: blur(5px);
     opacity: 0;
-    transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.22,.9,.32,1);
+    cursor: pointer;
+    transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.22,.9,.32,1), box-shadow 0.4s ease, border-color 0.4s ease;
     pointer-events: none;
     z-index: 20;
   }
   #message-card.show{
     opacity: 1;
     transform: translate(-50%, 0);
+    pointer-events: auto;
   }
+  /* gentle breathing glow once it's tappable, so it reads as an
+     invitation rather than a static label */
+  #message-card.interactive{
+    animation: cardBreathe 2.8s ease-in-out infinite;
+  }
+  @keyframes cardBreathe{
+    0%, 100% { box-shadow: 0 0 16px rgba(255,227,176,0.14); border-color: rgba(255,227,176,0.22); }
+    50%      { box-shadow: 0 0 30px rgba(255,227,176,0.45); border-color: rgba(255,227,176,0.55); }
+  }
+  /* a brighter one-shot flash the instant a message is tapped */
+  #message-card.pulsing{
+    animation: cardTapFlash 0.6s ease;
+  }
+  @keyframes cardTapFlash{
+    0%   { box-shadow: 0 0 16px rgba(255,227,176,0.14); }
+    35%  { box-shadow: 0 0 44px rgba(255,227,176,0.8); }
+    100% { box-shadow: 0 0 16px rgba(255,227,176,0.14); }
+  }
+  #message-card:hover{ border-color: rgba(255,227,176,0.5); }
   #message-card p{
     margin:0;
     font-style: italic;
-    font-size: clamp(0.8rem, 2vw, 0.95rem);
+    font-size: clamp(0.82rem, 2.3vw, 1rem);
+    line-height: 1.55;
     letter-spacing: 0.01em;
     color: var(--ink);
     text-shadow: 0 0 14px rgba(255,227,176,0.25);
-    white-space: nowrap;
+    white-space: normal;
+    transition: opacity 0.5s ease, transform 0.5s ease;
   }
-
+  #message-card p.fade-out{
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  #message-card .hint-heart{
+    position:absolute;
+    right: -7px; top: -7px;
+    font-size: 13px;
+    line-height: 1;
+    animation: hintHeartPulse 1.9s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px rgba(255,196,138,0.7));
+  }
+  @keyframes hintHeartPulse{
+    0%, 100% { transform: scale(1); opacity: 0.65; }
+    50%      { transform: scale(1.4); opacity: 1; }
+  }
+  #message-card .tap-hint{
+    display:block;
+    margin-top: 0.3rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    opacity: 0.55;
+  }
+ 
   /* ---------------- audio control ---------------- */
   #sound-toggle{
     position: absolute; top: 18px; right: 18px;
@@ -342,7 +391,7 @@
   }
   #sound-toggle.show{ opacity: 1; }
   #sound-toggle:hover{ transform: scale(1.08); border-color: rgba(255,227,176,0.7); }
-
+ 
   #audio-hint{
     position:absolute; top: 66px; right: 18px;
     font-family: system-ui, sans-serif;
@@ -357,13 +406,13 @@
     text-align: right;
   }
   #audio-hint.show{ opacity: 1; }
-
+ 
   #garden{ display:none; }
   #garden.active{ display:block; }
 </style>
 </head>
 <body>
-
+ 
   <!-- =========================================================
        1. INTRO SCREEN
   ========================================================== -->
@@ -373,7 +422,7 @@
     </div>
     <div id="intro-cta">tap anywhere to continue</div>
   </div>
-
+ 
   <!-- =========================================================
        2. GARDEN SCENE
   ========================================================== -->
@@ -385,19 +434,21 @@
     </div>
     <div id="particle-layer"></div>
     <div id="message-card">
-      <p>I hope you Appreciate it HEHEHE</p>
+      <span class="hint-heart">💛</span>
+      <p id="message-text">I hope you appreciate this virtual bouquet for you</p>
+      <span class="tap-hint">tap to read</span>
     </div>
     <button id="sound-toggle" aria-label="Toggle music">🔊</button>
     <div id="audio-hint">tap to play "Lover"</div>
   </div>
-
+ 
   <!-- local audio: place a legally obtained lover.mp3 next to this file -->
   <audio id="bg-audio" src="lover.mp3" preload="auto" loop></audio>
-
+ 
 <script>
 (function(){
   "use strict";
-
+ 
   /* ============================================================
      STATE
   ============================================================ */
@@ -410,11 +461,66 @@
   var audioHint = document.getElementById('audio-hint');
   var audioEl = document.getElementById('bg-audio');
   var starsWrap = document.getElementById('stars');
-
+ 
   var hasEntered = false;
   var isMobile = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+ 
+  /* ============================================================
+     MESSAGE SEQUENCE — the note tucked inside the bouquet,
+     read one line at a time and looping once it ends
+  ============================================================ */
+  var messageTextEl = document.getElementById('message-text');
+  var MESSAGES = [
+    "I hope you appreciate this virtual bouquet for you",
+    "You are my only one. I'm not going anywhere.",
+    "I chose you. I keep choosing you every single day.",
+    "I am so incredibly lucky, i mean not lucky, but blessed to have you.",
+    "Put God, your self, career, school, and family first. Being the one who supports your dreams is all I need.",
+    "Philippians 1:3 (\"Every time I think of you, I give thanks to my God\").",
+    "AND I MEAN IT EVERYTHING"
+  ];
+  var msgIndex = 0;
+  var msgTransitioning = false;
+ 
+  function advanceMessage(clientX, clientY){
+    if (msgTransitioning) return;
+    msgTransitioning = true;
+ 
+    // a little burst of hearts/sparkles right where the message was read,
+    // plus a brief bright flash on the card itself
+    var rect = messageCard.getBoundingClientRect();
+    var bx = (typeof clientX === 'number') ? clientX : (rect.left + rect.width / 2);
+    var by = (typeof clientY === 'number') ? clientY : (rect.top + rect.height / 2);
+    burstAt(bx, by, 'tap');
+ 
+    messageCard.classList.remove('pulsing');
+    void messageCard.offsetWidth; // restart the flash animation cleanly
+    messageCard.classList.add('pulsing');
+    setTimeout(function(){ messageCard.classList.remove('pulsing'); }, 620);
+ 
+    messageTextEl.classList.add('fade-out');
+ 
+    setTimeout(function(){
+      msgIndex = (msgIndex + 1) % MESSAGES.length; // loops seamlessly back to message 1
+      messageTextEl.textContent = MESSAGES[msgIndex];
+      messageTextEl.classList.remove('fade-out');
+      msgTransitioning = false;
+    }, 500);
+  }
+ 
+  if (!isMobile){
+    messageCard.addEventListener('click', function(e){
+      advanceMessage(e.clientX, e.clientY);
+    });
+  } else {
+    messageCard.addEventListener('touchend', function(e){
+      e.preventDefault();
+      var t = e.changedTouches[0];
+      advanceMessage(t.clientX, t.clientY);
+    }, { passive: false });
+  }
+ 
   /* ============================================================
      INTRO: faint embers drifting on the black screen
   ============================================================ */
@@ -434,7 +540,7 @@
     }
   }
   if (!reduceMotion) spawnEmbers();
-
+ 
   /* ============================================================
      GARDEN: background stars
   ============================================================ */
@@ -453,7 +559,7 @@
     starsWrap.appendChild(frag);
   }
   buildStars();
-
+ 
   /* ============================================================
      FLOWER DEFINITIONS
      Each flower is a small inline SVG built at runtime so every
@@ -467,11 +573,11 @@
     { petal: '#f6a8c4', petalDeep: '#e8789f', center: '#fff1c2' }, // blush
     { petal: '#f3cf7e', petalDeep: '#e0b258', center: '#fff6df' }  // gold
   ];
-
+ 
   var fieldSvg = document.getElementById('flower-field');
   var FLOWER_COUNT = isMobile ? 8 : 12;
   var flowers = []; // { el, x, size, hovered }
-
+ 
   function petalPath(cx, cy, len, wide){
     // a simple teardrop petal pointing from (cx,cy) upward
     return 'M ' + cx + ' ' + cy +
@@ -482,7 +588,7 @@
               (cx + wide) + ' ' + (cy - len * 0.55) + ', ' +
               cx + ' ' + cy + ' Z';
   }
-
+ 
   function buildFlowerSVG(id, palette, scale){
     var W = 120, H = 220;
     var groundY = H - 6;
@@ -494,19 +600,19 @@
     svg.setAttribute('height', (H * scale).toFixed(0));
     svg.style.overflow = 'visible';
     svg.style.display = 'block';
-
+ 
     var swayWrap = document.createElementNS(ns, 'g');
     swayWrap.setAttribute('class', 'flower-sway');
-
+ 
     var bloomGroup = document.createElementNS(ns, 'g');
     bloomGroup.setAttribute('class', 'bloom-group');
-
+ 
     // stem — gentle curve
     var stem = document.createElementNS(ns, 'path');
     stem.setAttribute('class', 'stem');
     stem.setAttribute('d', 'M ' + (W/2) + ' ' + groundY + ' C ' + (W/2 - 6) + ' ' + (groundY - 60) + ', ' + (W/2 + 8) + ' ' + (stemTopY + 50) + ', ' + (W/2) + ' ' + stemTopY);
     swayWrap.appendChild(stem);
-
+ 
     // leaves
     [ {x: W/2 - 4, y: groundY - 55, rot: -35, side: -1},
       {x: W/2 + 6, y: groundY - 95, rot: 30, side: 1} ].forEach(function(leafDef, i){
@@ -520,14 +626,14 @@
       leaf.style.setProperty('--d1', (0.4 + i * 0.15) + 's');
       swayWrap.appendChild(leaf);
     });
-
+ 
     // bud (small circle base beneath petals, gives volume before bloom)
     var bud = document.createElementNS(ns, 'circle');
     bud.setAttribute('class', 'bud');
     bud.setAttribute('cx', W/2); bud.setAttribute('cy', stemTopY - 4); bud.setAttribute('r', 9);
     bud.setAttribute('fill', palette.petalDeep);
     bloomGroup.appendChild(bud);
-
+ 
     // petals — 6 around the center
     var petalCount = 6;
     for (var p = 0; p < petalCount; p++){
@@ -540,14 +646,14 @@
       petal.style.setProperty('--pi', p);
       bloomGroup.appendChild(petal);
     }
-
+ 
     // center
     var center = document.createElementNS(ns, 'circle');
     center.setAttribute('class', 'flower-center');
     center.setAttribute('cx', W/2); center.setAttribute('cy', stemTopY - 4); center.setAttribute('r', 7);
     center.setAttribute('fill', palette.center);
     bloomGroup.appendChild(center);
-
+ 
     // sparkle ring
     var ring = document.createElementNS(ns, 'circle');
     ring.setAttribute('class', 'sparkle-ring');
@@ -557,41 +663,41 @@
     ring.setAttribute('stroke-width', '1.5');
     ring.setAttribute('opacity', '0.7');
     bloomGroup.appendChild(ring);
-
+ 
     swayWrap.appendChild(bloomGroup);
     svg.appendChild(swayWrap);
     return { svg: svg, centerX: W/2, centerY: stemTopY - 4, scale: scale };
   }
-
+ 
   function layoutGarden(){
     fieldSvg.innerHTML = '';
     flowers = [];
     var vw = window.innerWidth;
     var usableWidth = vw * 0.86;
     var startX = vw * 0.07;
-
+ 
     for (var i = 0; i < FLOWER_COUNT; i++){
       var palette = PALETTES[i % PALETTES.length];
       var scale = 0.72 + Math.random() * 0.55;
       var built = buildFlowerSVG(i, palette, scale);
-
+ 
       var wrap = document.createElement('div');
       wrap.className = 'flower';
       var xPos = startX + (usableWidth / FLOWER_COUNT) * i + (Math.random() * 30 - 15);
       wrap.style.left = xPos + 'px';
       wrap.style.bottom = (2 + Math.random() * 6) + '%';
       wrap.style.zIndex = Math.round(scale * 10);
-
+ 
       // stagger growth timing so the garden feels alive, not synchronized
       var baseDelay = 0.15 * i + Math.random() * 0.3;
       wrap.style.setProperty('--sway-dur', (4 + Math.random() * 2.5).toFixed(2) + 's');
       wrap.style.setProperty('--sway-delay', (Math.random() * 2).toFixed(2) + 's');
-
+ 
       var stemEl = built.svg.querySelector('.stem');
       var leafEls = built.svg.querySelectorAll('.leaf');
       var budEl = built.svg.querySelector('.bud');
       var petalEls = built.svg.querySelectorAll('.petal');
-
+ 
       stemEl.style.setProperty('--d0', baseDelay.toFixed(2) + 's');
       leafEls.forEach(function(l, idx){
         var cur = parseFloat(l.style.getPropertyValue('--d1')) || (0.4 + idx * 0.15);
@@ -603,10 +709,10 @@
       });
       built.svg.querySelector('.flower-center').style.setProperty('--d3', (baseDelay + 1.25).toFixed(2) + 's');
       built.svg.querySelector('.sparkle-ring').style.setProperty('--d3', (baseDelay + 1.25).toFixed(2) + 's');
-
+ 
       wrap.appendChild(built.svg);
       document.getElementById('garden-viewport').appendChild(wrap);
-
+ 
       flowers.push({
         el: wrap,
         svg: built.svg,
@@ -614,15 +720,18 @@
         depth: scale, // used for parallax: bigger (closer) flowers move more
         growDelay: baseDelay
       });
-
+ 
       // reveal message card after the LAST flower fully finishes blooming
       if (i === FLOWER_COUNT - 1){
         var totalGrow = (baseDelay + 1.25 + 0.35 + 1.0) * 1000; // last bloom + sparkle
-        setTimeout(function(){ messageCard.classList.add('show'); }, totalGrow);
+        setTimeout(function(){
+          messageCard.classList.add('show');
+          messageCard.classList.add('interactive');
+        }, totalGrow);
       }
     }
   }
-
+ 
   function growAllFlowers(){
     flowers.forEach(function(f){
       // trigger reflow then add class so CSS animations restart cleanly
@@ -630,7 +739,7 @@
       f.el.classList.add('grown');
     });
   }
-
+ 
   /* ============================================================
      INTERACTION: hover / tap reactions + particle bursts
   ============================================================ */
@@ -640,10 +749,10 @@
       spawnParticle(clientX, clientY);
     }
   }
-
+ 
   var particlePool = 0;
   var MAX_PARTICLES = isMobile ? 40 : 80;
-
+ 
   function spawnParticle(x, y){
     if (particlePool > MAX_PARTICLES) return;
     particlePool++;
@@ -653,7 +762,7 @@
     var dy = (-(80 + Math.random() * 90)).toFixed(0) + 'px';
     var rot = (Math.random() * 360).toFixed(0) + 'deg';
     var dur = (1.1 + Math.random() * 0.9).toFixed(2) + 's';
-
+ 
     if (roll < 0.45){
       el.className = 'particle p-heart';
       el.textContent = '❤';
@@ -663,21 +772,21 @@
     } else {
       el.className = 'particle p-spark';
     }
-
+ 
     el.style.left = x + 'px';
     el.style.top = y + 'px';
     el.style.setProperty('--dx', dx);
     el.style.setProperty('--dy', dy);
     el.style.setProperty('--rot2', rot);
     el.style.animation = 'floatUp ' + dur + ' ease-out forwards';
-
+ 
     particleLayer.appendChild(el);
     setTimeout(function(){
       el.remove();
       particlePool--;
     }, 2100);
   }
-
+ 
   // ambient drifting petals across the whole scene (subtle breeze)
   function spawnAmbientPetal(){
     if (document.hidden) return;
@@ -695,11 +804,11 @@
     setTimeout(function(){ el.remove(); }, 16000);
   }
   var ambientInterval = null;
-
+ 
   function attachFlowerInteractions(){
     flowers.forEach(function(f){
       var target = f.el;
-
+ 
       function react(clientX, clientY){
         target.classList.add('hovered');
         // bend gently away from the pointer
@@ -709,16 +818,16 @@
         var bend = Math.max(-1, Math.min(1, -delta)) * 6; // degrees, capped
         var bloomGroup = target.querySelector('.bloom-group');
         bloomGroup.style.transform = 'rotate(' + bend.toFixed(1) + 'deg) scale(1.04)';
-
+ 
         burstAt(clientX, clientY, 'hover');
-
+ 
         clearTimeout(target._settleTimer);
         target._settleTimer = setTimeout(function(){
           bloomGroup.style.transform = '';
           target.classList.remove('hovered');
         }, 900);
       }
-
+ 
       function tapReact(clientX, clientY){
         target.classList.add('hovered');
         var bloomGroup = target.querySelector('.bloom-group');
@@ -729,7 +838,7 @@
           target.classList.remove('hovered');
         }, 500);
       }
-
+ 
       if (!isMobile){
         target.addEventListener('mouseenter', function(e){
           react(e.clientX, e.clientY);
@@ -752,7 +861,7 @@
       }
     });
   }
-
+ 
   /* subtle parallax on cursor movement (desktop only, kept gentle) */
   function attachParallax(){
     if (isMobile) return;
@@ -769,13 +878,13 @@
       });
     });
   }
-
+ 
   /* ============================================================
      AUDIO
   ============================================================ */
   var audioReady = false;
   var audioMuted = false;
-
+ 
   function fadeInAudio(){
     audioEl.volume = 0;
     var playPromise = audioEl.play();
@@ -794,7 +903,7 @@
       });
     }
   }
-
+ 
   soundToggle.addEventListener('click', function(){
     if (!audioReady){
       audioHint.classList.remove('show');
@@ -807,31 +916,31 @@
     audioEl.muted = audioMuted;
     soundToggle.textContent = audioMuted ? '🔇' : '🔊';
   });
-
+ 
   /* ============================================================
      TRANSITION: intro -> garden
   ============================================================ */
   function enterGarden(){
     if (hasEntered) return;
     hasEntered = true;
-
+ 
     // music begins the instant the tap happens, synced with the transition
     fadeInAudio();
-
+ 
     intro.classList.add('leaving');
-
+ 
     layoutGarden();
     garden.classList.add('active');
     attachFlowerInteractions();
     attachParallax();
-
+ 
     // fade the garden up from black as the intro screen zooms away
     garden.style.opacity = '0';
     garden.style.transition = 'opacity 1.3s ease';
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ garden.style.opacity = '1'; });
     });
-
+ 
     setTimeout(function(){
       intro.style.display = 'none';
       growAllFlowers();
@@ -839,10 +948,10 @@
       ambientInterval = setInterval(spawnAmbientPetal, 1400);
     }, 650);
   }
-
+ 
   intro.addEventListener('click', enterGarden);
   intro.addEventListener('touchend', function(e){ e.preventDefault(); enterGarden(); }, { passive: false });
-
+ 
   /* re-layout gently on resize (debounced) */
   var resizeTimer;
   window.addEventListener('resize', function(){
@@ -854,8 +963,9 @@
       growAllFlowers();
     }, 400);
   });
-
+ 
 })();
 </script>
 </body>
 </html>
+ 
